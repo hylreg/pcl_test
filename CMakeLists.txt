@@ -115,6 +115,15 @@ option(PCL_DISABLE_VISUALIZATION_TESTS "Disable visualization tests" OFF)
 option(PCL_DISABLE_GPU_TESTS "Disable GPU tests" ON)
 
 # ---------------------------------------------------------------------------
+# Module build flags (emulate PCL's BUILD_<module> variables)
+# ---------------------------------------------------------------------------
+set(BUILD_io ON)
+set(BUILD_features ON)
+set(BUILD_filters ON)
+set(BUILD_keypoints ON)
+set(BUILD_sample_consensus ON)
+
+# ---------------------------------------------------------------------------
 # CTest setup
 # ---------------------------------------------------------------------------
 enable_testing()

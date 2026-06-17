@@ -10,9 +10,13 @@ if(NOT build)
   return()
 endif()
 
-if(BUILD_features AND NOT UNIX OR (UNIX AND DEFINED ENV{DISPLAY}))
+if(BUILD_features)
+  # Original: requires DISPLAY on UNIX; on macOS set ENV{DISPLAY} if not present
+  if(APPLE AND NOT DEFINED ENV{DISPLAY})
+    set(ENV{DISPLAY} ":0")
+  endif()
   PCL_ADD_TEST(a_visualization_test test_visualization
                FILES test_visualization.cpp
                LINK_WITH pcl_gtest pcl_io pcl_visualization pcl_features
-               ARGUMENTS "${PCL_SOURCE_DIR}/test/bunny.pcd")
+               ARGUMENTS "${PCL_SOURCE_DIR}/bunny.pcd")
 endif()

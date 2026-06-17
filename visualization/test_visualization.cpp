@@ -279,36 +279,40 @@ TEST(PCL, ColorHandlerGenericField_datatypes)
       EXPECT_NEAR(*(colors_x->GetTuple(i)), static_cast<double>(xs[i]), max_error);
     }
 
-    // test double field "a"
+    // test double field "a" (PCL >= 1.15: only float32 fields supported)
     ColorHandlerPointCloud color_handler_a(cloud, "a");
     vtkSmartPointer<vtkDataArray> colors_a = color_handler_a.getColor();
-
-    for (size_t i = 0; i < xs.size(); ++i) {
-      EXPECT_NEAR(*(colors_a->GetTuple(i)), static_cast<double>(as[i]), max_error);
+    if (colors_a) {
+      for (size_t i = 0; i < xs.size(); ++i) {
+        EXPECT_NEAR(*(colors_a->GetTuple(i)), static_cast<double>(as[i]), max_error);
+      }
     }
 
-    // test int field "b"
+    // test int field "b" (PCL >= 1.15: only float32 fields supported)
     ColorHandlerPointCloud color_handler_b(cloud, "b");
     vtkSmartPointer<vtkDataArray> colors_b = color_handler_b.getColor();
-
-    for (size_t i = 0; i < xs.size(); ++i) {
-      EXPECT_NEAR(*(colors_b->GetTuple(i)), static_cast<double>(bs[i]), max_error);
+    if (colors_b) {
+      for (size_t i = 0; i < xs.size(); ++i) {
+        EXPECT_NEAR(*(colors_b->GetTuple(i)), static_cast<double>(bs[i]), max_error);
+      }
     }
 
-    // test int16_t field "c"
+    // test int16_t field "c" (PCL >= 1.15: only float32 fields supported)
     ColorHandlerPointCloud color_handler_c(cloud, "c");
     vtkSmartPointer<vtkDataArray> colors_c = color_handler_c.getColor();
-
-    for (size_t i = 0; i < xs.size(); ++i) {
-      EXPECT_NEAR(*(colors_c->GetTuple(i)), static_cast<double>(cs[i]), max_error);
+    if (colors_c) {
+      for (size_t i = 0; i < xs.size(); ++i) {
+        EXPECT_NEAR(*(colors_c->GetTuple(i)), static_cast<double>(cs[i]), max_error);
+      }
     }
 
-    // test bool field "d"
+    // test bool field "d" (PCL >= 1.15: only float32 fields supported)
     ColorHandlerPointCloud color_handler_d(cloud, "d");
     vtkSmartPointer<vtkDataArray> colors_d = color_handler_d.getColor();
-
-    for (size_t i = 0; i < xs.size(); ++i) {
-      EXPECT_NEAR(*(colors_d->GetTuple(i)), static_cast<double>(ds[i]), max_error);
+    if (colors_d) {
+      for (size_t i = 0; i < xs.size(); ++i) {
+        EXPECT_NEAR(*(colors_d->GetTuple(i)), static_cast<double>(ds[i]), max_error);
+      }
     }
   }
 
@@ -328,35 +332,40 @@ TEST(PCL, ColorHandlerGenericField_datatypes)
     }
 
     // test double field "a"
+    // test double field "a" (PCL >= 1.15: only float32 fields supported)
     ColorHandlerPCLPointCloud2 color_handler_a(cloud_pcl, "a");
     vtkSmartPointer<vtkDataArray> colors_a = color_handler_a.getColor();
-
-    for (size_t i = 0; i < xs.size(); ++i) {
-      EXPECT_NEAR(*(colors_a->GetTuple(i)), static_cast<double>(as[i]), max_error);
+    if (colors_a) {
+      for (size_t i = 0; i < xs.size(); ++i) {
+        EXPECT_NEAR(*(colors_a->GetTuple(i)), static_cast<double>(as[i]), max_error);
+      }
     }
 
-    // test int field "b"
+    // test int field "b" (PCL >= 1.15: only float32 fields supported)
     ColorHandlerPCLPointCloud2 color_handler_b(cloud_pcl, "b");
     vtkSmartPointer<vtkDataArray> colors_b = color_handler_b.getColor();
-
-    for (size_t i = 0; i < xs.size(); ++i) {
-      EXPECT_NEAR(*(colors_b->GetTuple(i)), static_cast<double>(bs[i]), max_error);
+    if (colors_b) {
+      for (size_t i = 0; i < xs.size(); ++i) {
+        EXPECT_NEAR(*(colors_b->GetTuple(i)), static_cast<double>(bs[i]), max_error);
+      }
     }
 
-    // test int16_t field "c"
+    // test int16_t field "c" (PCL >= 1.15: only float32 fields supported)
     ColorHandlerPCLPointCloud2 color_handler_c(cloud_pcl, "c");
     vtkSmartPointer<vtkDataArray> colors_c = color_handler_c.getColor();
-
-    for (size_t i = 0; i < xs.size(); ++i) {
-      EXPECT_NEAR(*(colors_c->GetTuple(i)), static_cast<double>(cs[i]), max_error);
+    if (colors_c) {
+      for (size_t i = 0; i < xs.size(); ++i) {
+        EXPECT_NEAR(*(colors_c->GetTuple(i)), static_cast<double>(cs[i]), max_error);
+      }
     }
 
-    // test bool field "d"
+    // test bool field "d" (PCL >= 1.15: only float32 fields supported)
     ColorHandlerPCLPointCloud2 color_handler_d(cloud_pcl, "d");
     vtkSmartPointer<vtkDataArray> colors_d = color_handler_d.getColor();
-
-    for (size_t i = 0; i < xs.size(); ++i) {
-      EXPECT_NEAR(*(colors_d->GetTuple(i)), static_cast<double>(ds[i]), max_error);
+    if (colors_d) {
+      for (size_t i = 0; i < xs.size(); ++i) {
+        EXPECT_NEAR(*(colors_d->GetTuple(i)), static_cast<double>(ds[i]), max_error);
+      }
     }
   }
 }

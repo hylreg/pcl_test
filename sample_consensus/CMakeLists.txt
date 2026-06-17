@@ -18,7 +18,7 @@ if(BUILD_io)
   PCL_ADD_TEST(sample_consensus_plane_models test_sample_consensus_plane_models
                FILES test_sample_consensus_plane_models.cpp
                LINK_WITH pcl_gtest pcl_io pcl_sample_consensus
-               ARGUMENTS "${PCL_SOURCE_DIR}/test/sac_plane_test.pcd")
+               ARGUMENTS "${PCL_SOURCE_DIR}/sac_plane_test.pcd")
 endif()
 
 PCL_ADD_TEST(sample_consensus_quadric_models test_sample_consensus_quadric_models
